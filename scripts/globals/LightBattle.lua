@@ -1470,7 +1470,7 @@ function LightBattle:onVictory()
         -- if (in_dojo) then
         --     win_text == "* You won the battle!"
         -- end
-        if self.used_violence and Game:getConfig("growStronger") then
+        if self.used_violence and self.encounter:shouldGrowStronger() then
             local stronger = "You"
 
             local party_to_lvl_up = {}
@@ -1552,7 +1552,8 @@ function LightBattle:onFleeingState()
     local money = self.encounter:getVictoryMoney(self.money) or self.money
     local xp = self.encounter:getVictoryXP(self.xp) or self.xp
 
-    if money ~= 0 or xp ~= 0 or self.used_violence and Game:getConfig("growStronger") and not Game:isLight() then
+    local grow_stronger = self.used_violence and not Game:isLight() and self.encounter:shouldGrowStronger()
+    if money ~= 0 or xp ~= 0 or grow_stronger then
         if Game:isLight() then
             for _, battler in ipairs(self.party) do
                 for _, equipment in ipairs(battler.chara:getEquipment()) do
@@ -1590,7 +1591,7 @@ function LightBattle:onFleeingState()
                 Game.money = 0
             end
 
-            if self.used_violence and Game:getConfig("growStronger") then
+            if grow_stronger then
                 local stronger = "You"
 
                 local party_to_lvl_up = {}

@@ -107,6 +107,10 @@ function LightEncounter:onReturnToWorld(events) end
 
 function LightEncounter:getDialogueCutscene() end
 
+function LightEncounter:shouldGrowStronger()
+    return Game:getConfig("growStronger")
+end
+
 function LightEncounter:getVictoryMoney(money) end
 function LightEncounter:getVictoryXP(xp) end
 function LightEncounter:getVictoryText(text, money, xp) end
