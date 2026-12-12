@@ -76,3 +76,5 @@ enemy:applyDamageShake()
 assert(shakes == 1)
 
 print("light battle upstream compatibility: PASS")
+
+dofile("tests/encounter_growth.lua")

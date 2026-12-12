@@ -48,12 +48,13 @@ function Encounter:getFleeMessage()
 end
 
 function Encounter:getVictoryText(text, money, xp)
+    local grow_stronger = Game.battle.used_violence and not Game:isLight() and self:shouldGrowStronger()
     if Game.battle.fled then
-        if money ~= 0 or xp ~= 0 or Game.battle.used_violence and Game:getConfig("growStronger") and not Game:isLight() then
+        if money ~= 0 or xp ~= 0 or grow_stronger then
             if Game:isLight() then
                 return string.format("* Ran away with %s EXP\nand %s %s.", xp, money, Game:getConfig("lightCurrency"):upper())
             else
-                if Game.battle.used_violence and Game:getConfig("growStronger") then
+                if grow_stronger then
                     local stronger = "You"
 
                     for _, battler in ipairs(Game.battle.party) do
@@ -92,7 +93,7 @@ function Encounter:getVictoryText(text, money, xp)
         end
 
         return win_text
-    elseif xp ~= 0 and Game.battle.used_violence and Game:getConfig("growStronger") then
+    elseif xp ~= 0 and grow_stronger then
         local stronger = "You"
         for _, battler in ipairs(Game.battle.party) do
             if Game:getConfig("growStrongerChara") and battler.chara.id == Game:getConfig("growStrongerChara") then
