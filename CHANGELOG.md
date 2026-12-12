@@ -10,6 +10,13 @@ All notable changes to this fork are documented here, following
   engineVer bumped to v0.10.0. Imported at upstream commit `f182f69`,
   folder tree `b6684d0...`. Not released by this fork yet.
 
+## [0.2.2](https://github.com/Bli-AIk/MagicalGlassRedux/compare/v0.2.1...v0.2.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* respect encounter growth overrides in Kristal eeb6234 ([#16](https://github.com/Bli-AIk/MagicalGlassRedux/issues/16)) ([046b18f](https://github.com/Bli-AIk/MagicalGlassRedux/commit/046b18ff4a7a2618a1eb71d7ef36017dd37020d0))
+
 ## [0.2.1](https://github.com/Bli-AIk/MagicalGlassRedux/compare/v0.2.0...v0.2.1) (2026-10-27)
 
 
